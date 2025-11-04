@@ -1,85 +1,232 @@
-# MCP Server
+# Food Ideas MCP Server
 
-This README was created using the C# MCP server project template. It demonstrates how you can easily create an MCP server using C# and publish it as a NuGet package.
+An HTTP-based Model Context Protocol (MCP) server that helps you discover food dishes based on available ingredients. Built with C# and ASP.NET Core, this server integrates with [TheMealDB API](https://www.themealdb.com/) to provide meal suggestions and detailed recipes.
 
-See [aka.ms/nuget/mcp/guide](https://aka.ms/nuget/mcp/guide) for the full guide.
+## Features
 
-Please note that this template is currently in an early preview stage. If you have feedback, please take a [brief survey](http://aka.ms/dotnet-mcp-template-survey).
+This MCP server provides two tools:
 
-## Checklist before publishing to NuGet.org
+1. **FindMealsByIngredients** - Search for up to 10 possible dishes based on your available ingredients
+2. **GetMealRecipeById** - Get detailed recipe information including ingredients, instructions, and video tutorials
 
-- Test the MCP server locally using the steps below.
-- Update the package metadata in the .csproj file, in particular the `<PackageId>`.
-- Update `.mcp/server.json` to declare your MCP server's inputs.
-  - See [configuring inputs](https://aka.ms/nuget/mcp/guide/configuring-inputs) for more details.
-- Pack the project using `dotnet pack`.
+## Quick Start
 
-The `bin/Release` directory will contain the package file (.nupkg), which can be [published to NuGet.org](https://learn.microsoft.com/nuget/nuget-org/publish-a-package).
+### Prerequisites
 
-## Developing locally
+- .NET 8.0 SDK or higher
+- Visual Studio Code with GitHub Copilot
+- MCP support enabled in VS Code (version 1.102 or higher)
 
-To test this MCP server from source code (locally) without using a built MCP server package, you can configure your IDE to run the project directly using `dotnet run`.
+### Running the Server Locally
+
+This is an HTTP-based MCP server that runs on `http://localhost:3000`. You need to start it manually before VS Code can connect to it.
+
+#### Step 1: Start the Server
+
+Open a terminal in the project directory and run:
+
+```bash
+dotnet run --project food-ideas-mcp-sample/food-ideas-mcp-sample.csproj
+```
+
+Wait for the message:
+```
+Now listening on: http://localhost:3000
+```
+
+#### Step 2: Configure VS Code
+
+Create or update `.vscode/mcp.json` in your workspace:
 
 ```json
 {
   "servers": {
-    "food-ideas-mcp-sample": {
+    "food-ideas": {
+      "type": "http",
+      "url": "http://localhost:3000/"
+    }
+  },
+  "inputs": []
+}
+```
+
+#### Step 3: Use the Tools
+
+Once the server is running and configured, open GitHub Copilot Chat in VS Code and try:
+
+- "I have eggs, flour, sugar, vanilla, milk, and baking soda. What can I make?"
+- "What dishes can I make with chicken?"
+- "Get me the full recipe for pancakes"
+
+Copilot will automatically use the MCP server tools to search TheMealDB and provide recipe suggestions!
+
+## Debugging the Server
+
+To debug the MCP server in VS Code:
+
+### Option 1: Using Launch Configuration
+
+1. Create `.vscode/launch.json`:
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug MCP Server (HTTP)",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/food-ideas-mcp-sample/bin/Debug/net8.0/food-ideas-mcp-sample.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/food-ideas-mcp-sample",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+                "uriFormat": "%s"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "ASPNETCORE_URLS": "http://localhost:3000"
+            },
+            "console": "integratedTerminal"
+        }
+    ]
+}
+```
+
+2. Set breakpoints in `FoodIdeaTools.cs` or `FoodIdeaService.cs`
+3. Press **F5** to start debugging
+4. Use the tools from GitHub Copilot Chat - your breakpoints will be hit!
+
+### Option 2: Attach to Running Process
+
+1. Start the server manually: `dotnet run`
+2. In VS Code, select **Run > Attach to Process**
+3. Choose the `food-ideas-mcp-sample` process
+4. Your breakpoints are now active!
+
+## Architecture
+
+### Project Structure
+
+```
+food-ideas-mcp-sample/
+├── Program.cs                  # ASP.NET Core startup and MCP configuration
+├── Services/
+│   └── FoodIdeaService.cs     # Service to interact with TheMealDB API
+└── Tools/
+    └── FoodIdeaTools.cs       # MCP tool definitions
+```
+
+### Key Components
+
+- **Program.cs**: Configures the ASP.NET Core web application with HTTP transport for MCP
+- **FoodIdeaService**: Handles HTTP requests to TheMealDB API
+- **FoodIdeaTools**: Exposes MCP tools that can be called by AI assistants
+
+### NuGet Packages
+
+- `ModelContextProtocol` (v0.4.0-preview.3) - Core MCP SDK
+- `ModelContextProtocol.AspNetCore` (v0.4.0-preview.3) - HTTP transport support
+- `Microsoft.Extensions.Hosting` - Hosting infrastructure
+- `Microsoft.Extensions.Http` - HttpClient support
+
+## Alternative: stdio Transport
+
+If you prefer stdio transport (auto-started by VS Code), update `Program.cs`:
+
+```csharp
+builder.Services
+    .AddMcpServer()
+    .WithStdioServerTransport()  // Change from WithHttpTransport()
+    .WithTools<FoodIdeaTools>();
+
+await builder.Build().RunAsync();  // Change from app.Run()
+```
+
+And update `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "food-ideas": {
       "type": "stdio",
       "command": "dotnet",
       "args": [
         "run",
         "--project",
-        "<PATH TO PROJECT DIRECTORY>"
+        "${workspaceFolder}/food-ideas-mcp-sample/food-ideas-mcp-sample.csproj"
       ]
     }
-  }
+  },
+  "inputs": []
 }
 ```
 
-## Testing the MCP Server
+## Publishing to NuGet.org (Optional)
 
-Once configured, you can ask Copilot Chat for a random number, for example, `Give me 3 random numbers`. It should prompt you to use the `get_random_number` tool on the `food-ideas-mcp-sample` MCP server and show you the results.
+If you want to share this MCP server as a NuGet package:
 
-## Publishing to NuGet.org
+1. Update package metadata in `.csproj`:
+   - `<PackageId>` - Your unique package name
+   - `<PackageVersion>` - Version number
+   - `<Description>` - Package description
 
-1. Run `dotnet pack -c Release` to create the NuGet package
-2. Publish to NuGet.org with `dotnet nuget push bin/Release/*.nupkg --api-key <your-api-key> --source https://api.nuget.org/v3/index.json`
+2. Build the package:
+   ```bash
+   dotnet pack -c Release
+   ```
 
-## Using the MCP Server from NuGet.org
+3. Publish to NuGet.org:
+   ```bash
+   dotnet nuget push bin/Release/*.nupkg --api-key <your-api-key> --source https://api.nuget.org/v3/index.json
+   ```
 
-Once the MCP server package is published to NuGet.org, you can configure it in your preferred IDE. Both VS Code and Visual Studio use the `dnx` command to download and install the MCP server package from NuGet.org.
+4. Users can then install via `dnx`:
+   ```json
+   {
+     "servers": {
+       "food-ideas": {
+         "type": "stdio",
+         "command": "dnx",
+         "args": ["<your-package-id>", "--version", "<version>", "--yes"]
+       }
+     }
+   }
+   ```
 
-- **VS Code**: Create a `<WORKSPACE DIRECTORY>/.vscode/mcp.json` file
-- **Visual Studio**: Create a `<SOLUTION DIRECTORY>\.mcp.json` file
+## Troubleshooting
 
-For both VS Code and Visual Studio, the configuration file uses the following server definition:
+### Server won't start
+- Ensure .NET 8.0 SDK is installed: `dotnet --version`
+- Check if port 3000 is already in use
+- Review error messages in the terminal
 
-```json
-{
-  "servers": {
-    "food-ideas-mcp-sample": {
-      "type": "stdio",
-      "command": "dnx",
-      "args": [
-        "<your package ID here>",
-        "--version",
-        "<your package version here>",
-        "--yes"
-      ]
-    }
-  }
-}
-```
+### VS Code can't connect
+- Verify the server is running and listening on `http://localhost:3000`
+- Check that `.vscode/mcp.json` has the correct URL
+- Restart VS Code after changing the configuration
+- Use **MCP: List Servers** command to check server status
 
-## More information
+### Package version conflicts
+- Ensure both `ModelContextProtocol` and `ModelContextProtocol.AspNetCore` are on the same version
+- Run `dotnet restore` to refresh packages
 
-.NET MCP servers use the [ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol) C# SDK. For more information about MCP:
+### Tools not appearing in Copilot
+- Restart the MCP server using **MCP: List Servers > Restart**
+- Clear cached tools: **MCP: Reset Cached Tools**
+- Check the MCP output log: **MCP: List Servers > Show Output**
 
-- [Official Documentation](https://modelcontextprotocol.io/)
-- [Protocol Specification](https://spec.modelcontextprotocol.io/)
-- [GitHub Organization](https://github.com/modelcontextprotocol)
+## More Information
 
-Refer to the VS Code or Visual Studio documentation for more information on configuring and using MCP servers:
+- [Model Context Protocol Documentation](https://modelcontextprotocol.io/)
+- [MCP C# SDK GitHub](https://github.com/modelcontextprotocol/csharp-sdk)
+- [Use MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)
+- [TheMealDB API Documentation](https://www.themealdb.com/api.php)
+- [Microsoft .NET MCP Guide](https://aka.ms/nuget/mcp/guide)
 
-- [Use MCP servers in VS Code (Preview)](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
-- [Use MCP servers in Visual Studio (Preview)](https://learn.microsoft.com/visualstudio/ide/mcp-servers)
+## License
+
+This project uses the MIT License.
