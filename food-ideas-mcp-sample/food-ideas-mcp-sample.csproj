@@ -5,6 +5,7 @@
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>true</IsPackable>
 
     <!-- Set up the NuGet package to be an MCP server -->
     <PackAsTool>true</PackAsTool>
@@ -12,10 +13,12 @@
 
     <!-- Set recommended package metadata -->
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageId>SampleMcpServer</PackageId>
+    <PackageId>FoodIdeas.McpServer</PackageId>
     <PackageVersion>0.1.0-beta</PackageVersion>
     <PackageTags>AI; MCP; server; stdio</PackageTags>
     <Description>An MCP server using the MCP C# SDK.</Description>
+    <Authors>Leslie Richardson</Authors>
+    <RepositoryUrl>https://github.com/leslierichardson95/wordle-mcp-server-sample</RepositoryUrl>
   </PropertyGroup>
 
   <!-- Include additional files for browsing the MCP server. -->

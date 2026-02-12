@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "styVOTCvjT8=",
+  "dgSpecHash": "fbDn3j5IySs=",
   "success": true,
   "projectFilePath": "Q:\\source\\food-ideas-mcp-sample\\food-ideas-mcp-sample\\food-ideas-mcp-sample.csproj",
   "expectedPackageFiles": [
@@ -41,7 +41,11 @@
     "Q:\\.tools\\.nuget\\packages\\system.io.pipelines\\10.0.0-preview.6.25358.103\\system.io.pipelines.10.0.0-preview.6.25358.103.nupkg.sha512",
     "Q:\\.tools\\.nuget\\packages\\system.net.serversentevents\\10.0.0-rc.2.25502.107\\system.net.serversentevents.10.0.0-rc.2.25502.107.nupkg.sha512",
     "Q:\\.tools\\.nuget\\packages\\system.text.encodings.web\\10.0.0-preview.6.25358.103\\system.text.encodings.web.10.0.0-preview.6.25358.103.nupkg.sha512",
-    "Q:\\.tools\\.nuget\\packages\\system.text.json\\10.0.0-preview.6.25358.103\\system.text.json.10.0.0-preview.6.25358.103.nupkg.sha512"
+    "Q:\\.tools\\.nuget\\packages\\system.text.json\\10.0.0-preview.6.25358.103\\system.text.json.10.0.0-preview.6.25358.103.nupkg.sha512",
+    "Q:\\.tools\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.24\\microsoft.netcore.app.ref.8.0.24.nupkg.sha512",
+    "Q:\\.tools\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.24\\microsoft.windowsdesktop.app.ref.8.0.24.nupkg.sha512",
+    "Q:\\.tools\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.24\\microsoft.aspnetcore.app.ref.8.0.24.nupkg.sha512",
+    "Q:\\.tools\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.24\\microsoft.netcore.app.host.win-x64.8.0.24.nupkg.sha512"
   ],
   "logs": []
 }

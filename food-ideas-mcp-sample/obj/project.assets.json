@@ -2021,7 +2021,7 @@
     "version": "0.1.0-beta",
     "restore": {
       "projectUniqueName": "Q:\\source\\food-ideas-mcp-sample\\food-ideas-mcp-sample\\food-ideas-mcp-sample.csproj",
-      "projectName": "SampleMcpServer",
+      "projectName": "FoodIdeas.McpServer",
       "projectPath": "Q:\\source\\food-ideas-mcp-sample\\food-ideas-mcp-sample\\food-ideas-mcp-sample.csproj",
       "packagesPath": "Q:\\.tools\\.nuget\\packages\\",
       "outputPath": "Q:\\source\\food-ideas-mcp-sample\\food-ideas-mcp-sample\\obj\\",
@@ -2094,6 +2094,24 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.AspNetCore.App.Ref",
+            "version": "[8.0.24, 8.0.24]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Host.win-x64",
+            "version": "[8.0.24, 8.0.24]"
+          },
+          {
+            "name": "Microsoft.NETCore.App.Ref",
+            "version": "[8.0.24, 8.0.24]"
+          },
+          {
+            "name": "Microsoft.WindowsDesktop.App.Ref",
+            "version": "[8.0.24, 8.0.24]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
@@ -2102,7 +2120,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100-rc.2.25502.107/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

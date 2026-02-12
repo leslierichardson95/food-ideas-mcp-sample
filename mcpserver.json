@@ -1,0 +1,10 @@
+{
+  "name": "FoodIdeas.McpServer",
+  "version": "0.1.0-beta",
+  "publishedTo": {
+    "type": "nuget",
+    "source": ""
+  },
+  "timestampUtc": "2026-01-29T23:06:09.0990057Z",
+  "projectPath": "food-ideas-mcp-sample/food-ideas-mcp-sample.csproj"
+}

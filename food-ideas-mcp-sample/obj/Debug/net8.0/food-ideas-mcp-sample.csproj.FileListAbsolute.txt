@@ -61,9 +61,16 @@ Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\food-idea
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\rjimswa.dswa.cache.json
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
-Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\scopedcss\bundle\SampleMcpServer.styles.css
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets.build.json
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets.build.json.cache
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets.development.json
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\swae.build.ex.cache
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\food-ideas-mcp-sample.sourcelink.json
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\scopedcss\bundle\FoodIdeas.McpServer.styles.css
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets\msbuild.FoodIdeas.McpServer.Microsoft.AspNetCore.StaticWebAssets.props
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets\msbuild.FoodIdeas.McpServer.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets\msbuild.build.FoodIdeas.McpServer.props
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.FoodIdeas.McpServer.props
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.FoodIdeas.McpServer.props
+Q:\source\food-ideas-mcp-sample\food-ideas-mcp-sample\obj\Debug\net8.0\staticwebassets.pack.json
