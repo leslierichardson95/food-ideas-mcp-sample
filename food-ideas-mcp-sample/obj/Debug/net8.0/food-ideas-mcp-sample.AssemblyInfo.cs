@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("An MCP server using the MCP C# SDK.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0abde431fab0ef016da72dedcc674c36675a774e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f100c6d6587681d7b610d384d2424c3009bd8d7")]
 [assembly: System.Reflection.AssemblyProductAttribute("food-ideas-mcp-sample")]
 [assembly: System.Reflection.AssemblyTitleAttribute("food-ideas-mcp-sample")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

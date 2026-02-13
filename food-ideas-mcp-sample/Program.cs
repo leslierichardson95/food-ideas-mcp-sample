@@ -34,4 +34,6 @@ var app = builder.Build();
 
 app.MapMcp();
 
-app.Run("http://localhost:3000");
+// Use ASPNETCORE_URLS environment variable (defaults to http://localhost:3000 for local dev)
+var urls = Environment.GetEnvironmentVariable("ASPNETCORE_URLS") ?? "http://localhost:3000";
+app.Run();
